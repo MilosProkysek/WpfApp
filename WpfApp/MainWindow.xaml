@@ -4,11 +4,14 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp"
+        xmlns:lex="http://wpflocalizeextension.codeplex.com"
+            lex:LocalizeDictionary.DesignCulture="en-US"
+            lex:ResxLocalizationProvider.DefaultAssembly="WpfApp"
+            lex:ResxLocalizationProvider.DefaultDictionary="Lang"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        <Label x:Name="lbTest" Content="Tohle je text" HorizontalAlignment="Left" Margin="112,76,0,0" VerticalAlignment="Top"/>
-        <Button Content="Language" HorizontalAlignment="Left" Margin="112,171,0,0" VerticalAlignment="Top" Width="74" Click="Button_Click"/>
-
+        <Label x:Name="lbTest" Content="{lex:Loc MyContent}" HorizontalAlignment="Left" Margin="112,76,0,0" VerticalAlignment="Top"/>
+        <Button Content="{lex:Loc btnLanguageCaption}" HorizontalAlignment="Left" Margin="112,171,0,0" VerticalAlignment="Top" Width="74" Click="Button_Click"/>
     </Grid>
 </Window>

@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Globalization;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -8,6 +9,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WPFLocalizeExtension.Engine;
+
+
 
 namespace WpfApp;
 
@@ -20,6 +24,8 @@ public partial class MainWindow : Window
 
     public MainWindow()
     {
+        LocalizeDictionary.Instance.SetCurrentThreadCulture = true;
+        LocalizeDictionary.Instance.IncludeInvariantCulture = false;
         InitializeComponent();
     }
 
@@ -28,12 +34,15 @@ public partial class MainWindow : Window
         //Language switch
         if(isEnglish)
         {
-            this.lbTest.Content = "This is a text";
+            Thread.CurrentThread.CurrentUICulture = new CultureInfo("en-US");
         }
         else
         {
-            this.lbTest.Content = "Tohle je text";
+            Thread.CurrentThread.CurrentUICulture = new CultureInfo("cs-CZ");
         }
         isEnglish = !isEnglish;
+        LocalizeDictionary.Instance.Culture = Thread.CurrentThread.CurrentUICulture;
+
+        //this.lbTest.Content = global::WpfApp.Lang.MyContent;
     }
 }
